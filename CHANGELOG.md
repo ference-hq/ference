@@ -2,7 +2,7 @@
 
 What is new in each version of Ference. The form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the numbers are [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.0] - unreleased
+## [0.2.0] - 2026-12-28
 
 The first version. The app is `Ference.app.zip`, for a Mac with an Apple chip and macOS 27 or later. [README.md](https://github.com/ference-hq/ference#install) says how to install it.
 
