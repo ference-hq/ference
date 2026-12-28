@@ -1,0 +1,30 @@
+name: Something is wrong
+description: Ference did something that you did not expect.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everybody can read this page. Put no private text in it**, also not in a picture: no key, no names, and nothing from your own tables and texts. Write made-up words and numbers in their place.
+  - type: input
+    id: ference
+    attributes:
+      label: Version of Ference
+      description: In Ference, the menu Ference, About Ference.
+      placeholder: 0.2.0 (660)
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: Version of macOS
+      description: The Apple menu, About This Mac.
+      placeholder: 27.3.1
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What did you do, what did Ference do, and what did you expect?
+    validations:
+      required: true

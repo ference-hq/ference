@@ -1,0 +1,8 @@
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/fault.yml
+.github/workflows/tests.yml
+CHANGELOG.md
+LICENSE.md
+README.md
+docs/window.png
+packaging/public.paths

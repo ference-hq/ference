@@ -1,0 +1,22 @@
+# Checks what a release puts in the public repo, before the release has a tag.
+# `bin/devbin release` pushes the files to candidate/vX.Y.Z there, reads this run, and
+# takes the branch away. The tests of the app and the engine run on the Mac of the release.
+name: Tests
+
+on:
+  push:
+    branches: ["candidate/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Only the files on the list are here
+        run: diff <(sort packaging/public.paths) <(git ls-files | sort)
+      - name: The notes of this version are here
+        run: grep --fixed-strings "## [${GITHUB_REF_NAME#candidate/v}] - " CHANGELOG.md
