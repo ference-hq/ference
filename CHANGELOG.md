@@ -1,127 +1,163 @@
 # Changelog
 
-What is new in each version of Ference. The form is [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the numbers are [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+This file lists the changes in each version of Ference. It uses the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the version numbers of [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.1] - 2026-12-28
+## [0.2.2] - 2026-12-30
 
-The app is `Ference.app.zip`, for a Mac with an Apple chip and macOS 27 or later. If you have 0.2.0, quit Ference, open the file, and move Ference to the Applications folder again. Your workspaces, your settings and your key stay. [README.md](https://github.com/ference-hq/ference#install) says how to install it.
+Download `Ference.app.zip`, or install Ference with Homebrew. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install). To update from 0.2.1, quit Ference and replace the app in the Applications folder. Your workspaces, settings, and keys stay the same.
 
-If you use a workspace on two Macs, put 0.2.1 on both. A workspace that 0.2.1 has opened does not open in 0.2.0 any more. 0.2.0 then says where you get the newer version. The new file `ference-16.db` in the folder is the workspace as it was.
+Ference 0.2.1 cannot open a workspace after 0.2.2 has opened it. If you use a workspace on two Macs, update both. The file `ference-18.db` in the workspace folder is a copy from before the update.
+
+Ference 0.2.1 read some emails and older text files with wrong letters. 0.2.2 reads them correctly. Linked files update automatically. For a copy, click Pull. Prompts that use the text are then out of date, and run only when you click Run.
 
 ### Added
 
-- Other Model, in Settings. A prompt can run on a model of another company, with the address and the key that you have there. Ference speaks the chat API of OpenAI with it, and most companies have that. A model on your own Mac or network works too, and it needs no key. [README.md](https://github.com/ference-hq/ference#your-models) says where you find what Settings asks for.
-- A start with no key for Claude. When a prompt asks for that key, you can choose Other Model there, and the prompt runs on that one.
-- A join that changes the type of a column, eg an amount to text, or a text to a date. You see the change where you join, and the join shows it from then on. A value that cannot change makes its row wait, and nothing goes in with a guess.
-- Save as CSV, in the File menu (Shift-Command-S) and in the menu of a card. The file has all the rows of a result, and it opens in Excel with its columns. For a result that is one text, the item is Save as Text. In the command line, it is `save`.
-- Ference tells you when there is a newer version. Each time it starts, it asks GitHub for the number of the newest one, and shows it beside the tabs when yours is older. Download opens the page of that version, and you put it in place yourself, as before. Check for Updates… in the Ference menu asks too, and it always answers. GitHub sees the internet address of your Mac then, and nothing of your workspaces.
-- `shape` with the name of a bundle shows its shape, as `lens` shows its lens.
-- `workspace close` takes the name or the path of a tab, eg `workspace close Cash`.
+- Type bundles. You can use a prompt or a function in many workspaces, and update it when the original changes. The original is in a typespace: a workspace in a folder, in a git repository, or at a web address. See [Typespaces](https://ference.dev/guide/typespaces).
+- Tests for prompts and functions. Approve the right rows. Ference then compares new results with them, before you apply a change. See [Test each change](https://ference.dev/guide/test-each-change).
+- The tab Properties in the panel. When no card is selected, it shows the typespaces of the workspace.
+- A user guide. It starts with a spreadsheet, and replaces one part of it on each page. Choose Help > Guide, or read it on [ference.dev](https://ference.dev/guide).
+- Installation with Homebrew: `brew install ference-hq/ference/ference`.
+- Updates with one click. When Ference shows a new version, click Update. Ference gets it from GitHub, checks it, and starts again.
+- The command `ference` for Terminal. You, your agent, and your scripts can use a workspace without the window. See [Terminal](https://ference.dev/guide/terminal-and-scripts).
+- Scripts. The command `script` runs a text file with one command on each line. The command `lua` runs a Lua file that can use all commands. See [Scripts](https://ference.dev/guide/terminal-and-scripts).
+- The command `doctor`. It checks all parts of Ference, and shows how to correct each fault. In Terminal, run `ference doctor`.
+- More functions in Lua, eg `table.filter`, `table.sum`, and `math.round`. See [Lua](https://ference.dev/guide/formulas-and-functions).
+- Data from a web address, eg an API. Choose File > Attach Web Address. Ference sends a request only when you or your agent ask for the data. See [Web addresses](https://ference.dev/guide/web-addresses).
+- Emails directly from Mail. Drag them onto the canvas, or onto a bundle of texts. Ference adds copies.
+- Linked files on the canvas. The file or folder is next to its card, and shows when Ference cannot read it.
+- Linked results. When you save a result, choose Linked. Ference then updates the file when the result changes. An agent can also ask for a linked file. Ference asks for permission for each new file.
+- Results as a folder. If a result has the columns `file` and `text`, File > Save as Folder saves one text file for each row.
+- The width of a column. Zoom in on a card, and drag the right edge of a column name. To restore the usual width, double-click the edge.
+- Corrections for the single result of a function. Type over it on the card. To remove the correction, click Go back.
+- Changes to the log. To change its height, drag its top edge. Clear hides the lines until the next start, and Copy copies your commands.
+- Copies of a workspace for other people, without the history, the locations of your files, and the web addresses of the data. See [Workspaces](https://ference.dev/guide/files).
+- An agent can ask to rename the workspace. Ference asks for permission each time.
 
 ### Changed
 
-- When a prompt needs a table or a text, your yes is for the company in the question and for your agent. The question names the company, eg Anthropic or `api.mistral.ai`. A prompt on the model of another company asks you again. When your agent needs one, your yes is for the agent alone. What you allowed in 0.2.0 counts for Anthropic and for your agent.
-- A function that divides by zero says in which row. The cell stays empty, as before.
-- Pasted sentences with commas come in as a text, as they do from a file. Short lines with commas are still a table. To get columns from long lines, paste them in an empty table.
-- A value with only the sign of its currency, eg `$5`, goes in at an input for each currency with that sign. The input says which one it is.
-- `4.3.27` below texts such as `4/3` and `1/2` stays a text, because it can be the version of something. A certain day, eg `4 March 2027`, makes them dates.
-- Tidy leaves more room between the cards of a column, so each name stands nearest to its own card.
+- Ference has new [terms](https://github.com/ference-hq/ference/blob/main/LICENSE.md). You can still use it free of charge. An organisation can use it free of charge for a maximum of 10 people. If more than 10 people use it, the organisation must have Ference Enterprise. That edition is not available yet. The versions before 0.2.2 keep their terms. See [Editions](https://ference.dev/guide/editions).
+- Ference gets a settings file from ference.dev at each start, every 6 hours while it is open, and when you use the command `doctor`. With this file, Geodica can turn off a part of Ference that has a fault. ference.dev then receives the IP address of your Mac. See [Privacy](https://ference.dev/guide/privacy).
+- The help, the tour, the commands, and the error messages have shorter and plainer texts.
+- The panel says Linked instead of Reference.
+- The log and the messages show `~` for your home folder.
+- About Ference has links to ference.dev and GitHub.
+- In CSV files, new columns with percentages such as `20%` are numbers. An existing column keeps its type.
+- An agent puts the cards in order while it builds a workspace.
+- When you stop a run that an agent started, the agent gets the rows that are complete.
 
 ### Fixed
 
-#### On the canvas
+- Ference shows the correct letters for most older text files from Central Europe, Russia, Greece, and Turkey. Very short files can still have wrong letters.
+- In the example Cash, a changed promise counts one time, and a regular cost stays after an extra payment. For the new version, open the example again.
+- Ference reads the email files of Apple Mail (`.emlx`) as emails.
+- An email that contains only another email shows the text of that email. Returned emails and emails in parts also show their text.
+- After an undo, a function that had no result has no result again.
+- When you undo a request of an agent, your values stay in their columns, and your rows keep their numbers. The answer lists each of your changes that is lost.
+- If you changed a text that an agent wrote, Undo keeps your text and says so.
+- Ference can attach and change files with very long names (more than 242 characters).
+- A copied text that starts with `=` stays a text when you paste it into Excel.
+- A damaged or empty workspace has its own error message, which says what to do.
+- After you zoom out, a long name above a card is complete, or ends with `…`. In 0.2.1, it ended in the middle of a letter.
+- The field for a new name takes your typing immediately, also on a busy Mac.
+- The window does not stop while you paste or copy a very large text or table.
+- When you change the words of a prompt, only these words change in its file. The inputs keep their order.
+- When a redo brings back a question from an agent, Stop removes it.
+- The panel shows no extra line below a single text.
+- Names such as `Rent - May` show no extra spaces.
+- More error messages say what to do next.
 
-- When you type over a value from far away and then move the canvas, your letters stay together.
-- What you type or press right after you select another bundle no longer goes to the one before.
-- What you select stays selected when a new text or a file comes in.
-- A paste right after the new name of a column goes in its first value.
-- When you paste rows in a table with named columns, or type them after `put`, `£1,095` stays one amount. Before, the rows were refused.
-- Escape lets a refused value go at once. Before, its field could open again a moment later.
-- When you look from further away than Close, the arrow keys go from a selected value to the next bundle. Tab goes to the next part of the window. Before, both did nothing.
-- The menu of a column has Type and Remove for each column. When another bundle needs the column, Ference says which one.
-- No field opens over an attached email, also when other texts stand beside it. The help of the email says what to do first.
-- The field Currency takes `Lei`, for the money of Romania.
-- From far away, only a letter has the sign of an envelope. A function with one number had it too.
-- A row that waits at two inputs counts one time.
-- The link behind a value leads to its words, also when the model wrote `'` for `’`.
-- The card, the box and the log give the same reason when a bundle cannot run.
-- The help of a function names the input that the function waits for.
-- A function that gives one text, one number, or yes or no shows it on its card. Before, the card was empty.
-- A press of a key or a double click on the one value of a function, eg a total, changes nothing. Ference says why. Before, the value then stayed the same when your data changed. If you have such a value, select it, and press Go back in the box.
-- When you take away a join or a bundle, and then undo that, a function shows its last answer again. Before, it could show the one from in between, eg 0.
-- When two bundles change names with each other in one step, eg with an undo, what you selected stays with its own bundle.
+## [0.2.1] - 2026-12-28
 
-#### Tabs and windows
+Download `Ference.app.zip`. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install). To update from 0.2.0, quit Ference and replace the app in the Applications folder. Your workspaces, settings, and keys stay the same.
 
-- Command-W closes About Ference when that is in front, and your workspace stays open.
-- After a start, your first letters go on in what you had half typed, in the command line and on a card.
-- With many tabs, the one in front stays in sight while the tabs of last time come in.
-- A new window with a workspace that another window still opens has that workspace in it. Before, it was empty.
-- When the disk of a tab does not come back, the log has a line that lets the tab go. Nothing on the disk changes.
-- A question before a run, eg if a table may go out, stays when you give the workspace another name. Before, it went away and nothing ran.
-- When you quit while Ference still writes what you typed, the Run button says Stopping until that is done.
-- Ference hears Stop at once. Before, it could take up to two seconds.
-- VoiceOver reads nothing that is hidden, eg the reason for a refused value that is gone.
-- In Settings, VoiceOver says the name of a model first, eg "Claude Sonnet 5.6, No answer".
-
-#### Files
-
-- When macOS keeps a folder closed, each command says where you open it in System Settings.
-- The log says when a value came with its file. Before, it said that you typed it.
-- When another program writes over a value of yours in a file, you can type the value that is there now. The card then asks no more.
-- After a save in an Excel file with many sheets, the new values come in faster.
-- A text that you took out stays out, also when another program writes the accents in its file name in another way.
-- Pull also finds a text of a copied folder when another program writes the accents in its file name in another way. Before, the text could go away, or each Pull was refused.
-- When Ference stops in the middle of a write, a hidden file stays beside yours. Now a later write of the same file takes it away.
-- For a list, a shape file in which `quote` is a date is refused, as the same line is. A quote is words of the text.
-
-#### In the command line
-
-- It offers only the bundles that a command takes.
-- It offers each model that a prompt can have, also when your own list is empty.
-- `select` takes each name of a column that the other commands take, eg `bank.Unit price`.
-- `look far` right after `select` works. Before, the canvas came close again.
-- When a line has the title of a bundle in the place of its name, Ference says the name.
-- A misspelt option behind a file is no part of its name. Ference says which option is like it.
-- A name with a double quote at its start and none at its end, eg `workspace new "My plan`, is refused. Ference says that the quote has no end.
-- `put` with the words of a new text, but no name for it, says that the text needs a name.
-- While a slow function runs, other commands go in. Before, Ference could refuse one after 10 seconds.
-- A formula that needs too much memory says so in plain words.
-
-#### With your agent
-
-- After Undo and Redo, a question of your agent waits for you again, and the agent hears your answer. Before, the agent did not hear it.
-- You can give a bundle another name while a question of your agent waits, and your answer still works.
-
-## [0.2.0] - 2026-12-28
-
-The first version. The app is `Ference.app.zip`, for a Mac with an Apple chip and macOS 27 or later. [README.md](https://github.com/ference-hq/ference#install) says how to install it.
+Ference 0.2.0 cannot open a workspace after 0.2.1 has opened it. If you use a workspace on two Macs, update both. The file `ference-16.db` in the workspace folder is a copy from before the update.
 
 ### Added
 
-- Workspaces in tabs, and in each one a canvas with bundles: tables, texts, prompts and functions in Lua.
-- More than one window, each with tabs of its own: File, New Window.
-- A name of your own for each workspace. Double-click its tab and type one, and its folder gets that name too.
-- A folder of your own for the workspaces. It is `Ference` in your Documents, until you choose another one in Settings.
-- Joins between bundles. Ference shows what fits, and what is out of date after a change.
-- Connect my Agent. An agent of your own, eg Claude Code, builds in the window while you watch. You copy a link, paste it in the agent and say what you want. Stop ends it, and one undo takes back a whole request. What costs money waits for you. Ference asks you before the agent reads a table or a text of yours, and before it first changes a file that you attached.
-- Tables that you type, or paste from a spreadsheet.
-- Files on the canvas. Drop a CSV file, a text or a folder of texts there, or on the icon in the Dock. What you type goes in the file, and what another program saves in it comes in by itself. With Option held, the workspace gets a copy of its own. Ference asks you before the way back to the file takes away what you typed in the copy. A file that you drop on a table that is there already adds its rows to that table. In a workspace from another Mac, Ference reads none of these files before you press Allow.
-- Excel files, `.xlsx` and `.xlsm`. Each sheet that you can see in Excel is a table, with the digits and the currency that Excel shows. What you save in Excel comes in by itself. Ference only reads the file, and a table takes what you type when you choose Copy.
-- Emails, `.eml`, alone or in a folder. Each one is a text with its people, its date, its subject and its words. The files that came with it stay out, and the log names them. Ference only reads the email, and it takes what you type when you choose Copy.
-- The file of a bundle opens in the program that you have for it, eg with Open with Microsoft Excel in its menu.
-- The log says when rows that come in were there already, when the last one has the totals, and when one value keeps a column from being one of dates or of numbers. Click the next step beside it, and press Return.
-- Dates, numbers and money as your Mac writes them: in what you type, in what you paste and in what you see. A file mostly says by itself how it is written. Where it does not, your Mac decides, and the log has the line for the other way.
-- Columns with a type, eg a date, an amount with its currency or a choice from your own words. Formulas in Lua, for a whole column. A value that you type over one cell stays.
-- Prompts that run on Claude with your own key. Ference asks before it sends a table or a text of yours for the first time, and before a run above the level that you set. The Mac stays awake until a run ends, and its screen can go dark. Each answer is on the card as soon as it is there, and a run that you stop keeps the answers that it has.
-- Answers that you can correct. What you type over a value of a prompt stays when the prompt runs again.
-- A text or a row that gets no answer stops no other one. The card says how many there are, the box says why, and Run asks for these alone.
-- A command line in the window, for each change that you can make on the canvas.
-- A toolbar with icons and names, names alone or icons alone. Choose it with a right click on the toolbar, or in Settings.
-- A Test for each model in Settings. It says if the model answers, and how long that took.
-- A menu for each thing, with a right click: on the canvas, in the log, on a tab and on most tools. On the canvas, Control-Return opens it for what is selected.
-- A help box at the bottom right of the window. It says what the selected thing is, and what you can do with it. The (?) button turns it on and off, and a tour goes through Cash step by step.
+- Support for models from other providers and for local models, with an OpenAI-compatible chat API. See [Models](https://ference.dev/guide/models-and-keys).
+- Prompts without a Claude key. When Ference asks for the key, you can select a different model.
+- Joins that change the type of a column, eg from money to text. If a value does not fit the new type, its row waits.
+- File > Save as CSV (Shift-Command-S), and Save as Text for a single text. The command is `save`.
+- A check for a new version at each start, and Check for Updates in the Ference menu.
+- The command `shape` with a bundle name, which shows the shape of the bundle.
+- The command `workspace close` with the name or path of a tab.
+
+### Changed
+
+- Permission to read a table or a text now applies to one model provider and to the agent. If the agent asks, the permission applies only to the agent. Permissions from 0.2.0 apply to Anthropic and to the agent.
+- When a function divides by zero, Ference shows the row.
+- Pasted sentences that contain commas become a text. Short lines with commas still become a table.
+- An amount with only a currency symbol, eg `$5`, fits each currency that has this symbol.
+- `4.3.27` stays text in a column with values such as `4/3`, unless the column contains a clear date, eg `4 March 2027`.
+- Tidy leaves more space between the cards in a column.
+
+### Fixed
+
+#### Canvas
+
+- Typed and pasted text no longer goes to the wrong place when the canvas moves or the selection changes.
+- The selection stays the same when new data arrives and after an undo.
+- Pasted amounts with a comma, eg `£1,095`, are one value.
+- Escape immediately discards a refused value.
+- The arrow keys and Tab work at all distances.
+- The menu of a column has Type and Remove for each column.
+- Attached emails no longer open for editing.
+- The Currency field accepts `Lei`.
+- Links from a value to its source work when the source contains curly apostrophes.
+- A row that waits at two inputs counts as one row.
+- The card, the panel, and the log show the same reason when a bundle cannot run.
+- A function with a single result shows the result on its card.
+- On the canvas, you can no longer type over the single result of a function. To remove an old correction, select the value and click Go back.
+- Functions show the correct result after you undo the removal of a join or a bundle.
+
+#### Windows and tabs
+
+- Command-W closes the About window when that window is in front.
+- After a restart, you can continue to type in unfinished text.
+- The active tab stays visible while other tabs load.
+- A new window is no longer empty when a different window opens the same workspace.
+- You can close a tab when its disk is not available.
+- A question about a run stays open when you rename the workspace.
+- Stop works immediately. Before, it could take two seconds.
+- VoiceOver does not read hidden text. In Settings, it reads the name of a model first.
+
+#### Files
+
+- If macOS blocks a folder, the error shows which system setting to change.
+- The log shows which values come from a file.
+- If a different program changes your value in a file, you can type the new value to accept it.
+- Excel files with many sheets update faster.
+- File names with accents work correctly with Remove and Pull.
+- Ference deletes the hidden file that stays after an interrupted write.
+
+#### Command line
+
+- Suggestions show only the bundles that a command accepts, and all available models.
+- `select` accepts all names of a column, eg `bank.Unit price`.
+- `look far` works immediately after `select`.
+- Error messages are clearer, eg for an incorrect name or option, or a missing quotation mark.
+- Commands no longer fail while a slow function runs.
+
+#### Agents
+
+- Questions from the agent stay valid after undo, redo, and a change of a bundle name.
+
+## [0.2.0] - 2026-12-28
+
+This is the first version. Download `Ference.app.zip`. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install).
+
+### Added
+
+- Workspaces in tabs and windows. Each workspace is a folder on the Mac.
+- A canvas with tables, texts, prompts, and Lua functions, and joins between them.
+- Columns with a type, eg date, money, or choice, and formulas in Lua for a column.
+- Prompts that run on Claude with an API key. Corrections stay when a prompt runs again.
+- CSV files, Excel files (`.xlsx`, `.xlsm`), emails (`.eml`), and text files, as links or copies.
+- Dates, numbers, and currencies in the format of the region settings.
+- Permission questions before a table or a text goes to Claude or an agent, and before a run above your level in Settings.
+- Connect my Agent, for an agent such as Claude Code that builds in a workspace.
+- A command line for all changes on the canvas.
 - Undo and redo.
-- Two finished examples, Cash and Next product, in the menu File, Examples. Their answers are there already, so you need no key to look.
-- Report Issue, in the Help menu. It opens the form for a fault, with your versions of Ference and macOS in it.
-- The licences of the open-source parts, in the Help menu.
+- Two examples, Cash and Next product, in File > Examples.
+- Help for the selected item, and a tour of Cash.
+- Report Issue, and the licences of the open-source components, in the Help menu.

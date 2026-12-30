@@ -1,30 +1,30 @@
-name: Something is wrong
-description: Ference did something that you did not expect.
+name: Problem report
+description: Report a problem with Ference.
 body:
   - type: markdown
     attributes:
       value: |
-        **Everybody can read this page. Put no private text in it**, also not in a picture: no key, no names, and nothing from your own tables and texts. Write made-up words and numbers in their place.
+        **This report is public.** Do not include API keys, names, or private data in text or pictures. Use example data instead.
   - type: input
     id: ference
     attributes:
-      label: Version of Ference
-      description: In Ference, the menu Ference, About Ference.
-      placeholder: 0.2.0 (660)
+      label: Ference version
+      description: Choose Ference > About Ference.
+      placeholder: 1.2.3 (456)
     validations:
       required: true
   - type: input
     id: macos
     attributes:
-      label: Version of macOS
-      description: The Apple menu, About This Mac.
+      label: macOS version
+      description: Choose Apple menu > About This Mac.
       placeholder: 27.3.1
     validations:
       required: true
   - type: textarea
     id: happened
     attributes:
-      label: What happened
-      description: What did you do, what did Ference do, and what did you expect?
+      label: Problem
+      description: Describe what you did, what you expected, and what happened.
     validations:
       required: true
