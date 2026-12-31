@@ -2,6 +2,22 @@
 
 This file lists the changes in each version of Ference. It uses the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the version numbers of [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.3] - 2026-12-31
+
+Download `Ference.app.zip`, or install Ference with Homebrew. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install). To update from 0.2.2, choose Ference > Check for Updates, and click Update. Your workspaces, settings, and keys stay the same.
+
+### Changed
+
+- An email shows its date on the card, also after you drag it from Mail.
+
+### Fixed
+
+- The name of a pasted email has the date that is in the email. In 0.2.2, the time zone of your Mac could change this date.
+- One undo reverses a paste that adds a table or a text. In 0.2.2, you needed two.
+- A copied text stays a text when you paste it into Excel, also if a later line starts with `=`.
+- The help does not cover the buttons Apply, Discard, and Test when the log is high.
+- Each amount in a chart is complete. In 0.2.2, the edge of the card could cut the last digit.
+
 ## [0.2.2] - 2026-12-30
 
 Download `Ference.app.zip`, or install Ference with Homebrew. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install). To update from 0.2.1, quit Ference and replace the app in the Applications folder. Your workspaces, settings, and keys stay the same.
