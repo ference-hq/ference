@@ -2,6 +2,20 @@
 
 This file lists the changes in each version of Ference. It uses the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the version numbers of [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.4] - 2026-12-31
+
+Download `Ference.app.zip`, or install Ference with Homebrew. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install). To update from 0.2.3, choose Ference > Check for Updates, and click Update. Your workspaces, settings, and keys stay the same.
+
+### Added
+
+- A command for each entry in the menus. The new commands are `about`, `version`, `update`, `stop`, `zoom in`, `zoom out`, `finder`, `log clear`, `log copy`, `report`, and `licences`. You can also use `version` in Terminal.
+
+### Changed
+
+- In the log, the answer to a command is below the command, as in a terminal. In 0.2.3, it was at the right.
+- Long commands and long answers in the log continue on the next line.
+- Five commands show a list with one line for each item: `commands`, `log`, `status`, `key list`, and `typespace list`. In 0.2.3, the window showed only a number. Terminal shows the same lists. The output with `--json` does not change.
+
 ## [0.2.3] - 2026-12-31
 
 Download `Ference.app.zip`, or install Ference with Homebrew. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install). To update from 0.2.2, choose Ference > Check for Updates, and click Update. Your workspaces, settings, and keys stay the same.
