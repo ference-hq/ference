@@ -2,7 +2,7 @@
 
 Ference is a spreadsheet for inference. This Mac app uses AI prompts to get data from texts, and functions to calculate with that data.
 
-Tables, texts, prompts, and functions are on a canvas. They are called bundles. Connect two bundles to use the result of the first one as the input of the second one. Functions run again automatically when their input changes. Prompts run only when you click Run. If a prompt gives a wrong value, type the correct value over it. Later runs keep the correction.
+Tables, texts, prompts, and functions are on a canvas. They are called bundles. Connect two bundles to use the result of the first one as the input of the second one. Functions run again automatically when their input changes. Prompts run only when you click Run. If a prompt gives a wrong value, type the correct value over it. Later runs keep the correction. As in a spreadsheet, you can find, sort, and add up values.
 
 ![The Ference window with the Cash example. Lines connect tables, texts, prompts, and functions. The result is at the top: Below £0, 8 February.](docs/window.png)
 
@@ -43,6 +43,7 @@ Choose File > Examples > Cash. The example contains its results, so you need no 
 
 The user guide is in the app (Help > Guide), and on [ference.dev](https://ference.dev/guide). It starts with a spreadsheet, and replaces one part of it on each page. It also has a page for each topic:
 
+- [Find, sort, and add up](https://ference.dev/guide/find-and-sort)
 - [Files](https://ference.dev/guide/files) and [web addresses](https://ference.dev/guide/web-addresses)
 - [Models and keys](https://ference.dev/guide/models-and-keys)
 - [Prompts](https://ference.dev/guide/prompts), and [formulas and functions](https://ference.dev/guide/formulas-and-functions)

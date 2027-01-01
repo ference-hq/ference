@@ -2,6 +2,38 @@
 
 This file lists the changes in each version of Ference. It uses the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the version numbers of [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2027-01-01
+
+Download `Ference.app.zip`, or install Ference with Homebrew. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install). To update from 0.2.4, choose Ference > Check for Updates, and click Update. Your workspaces, settings, and keys stay the same.
+
+Ference 0.2.4 cannot open a workspace after 0.3.0 has opened it. If you use a workspace on two Macs, update both. The file `ference-19.db` in the workspace folder is a copy from before the update.
+
+### Added
+
+The page [Find, sort, and add up](https://ference.dev/guide/find-and-sort) shows these features.
+
+- Find. Press Command-F, and type a word, a number, or a date. Ference looks in the names, texts, and values of all bundles. One click selects the rows with a match, and shows their sum. The command is `find`.
+- Sort. Click the name of a column, and then the arrow beside it. Only the card changes: the data keeps its order, nothing runs again, and linked files do not change. The command is `sort`.
+- Sums. Select a column, several rows, or several values. The bottom of the card shows the sum. In the panel, Data also shows the average, the lowest value, and the highest value. The command is `sum`.
+- Selection of several values, rows, or bundles. Hold Command and click each one. You can copy or clear the values, copy or remove the rows, and move or remove the bundles. One undo reverses the whole change.
+- Columns that you can move. Drag the name of a column to its new place. The command is `move`.
+
+### Changed
+
+- A click or a drag on the row numbers selects rows. In 0.2.4, a click selected the bundle, and a drag moved the card. To move a card, drag its name.
+- In Lua, `table.sorted` puts words in the same order as a sorted card. Capitals and accents make no difference, and `Week 9` comes before `Week 10`. A prompt that reads such a list can be out of date after the update. It runs only when you click Run.
+- In Lua, `table.sum` and `money.add` are exact up to 10,000,000,000,000. In 0.2.4, the limit was 100,000,000,000.
+- When an agent wants to remove or clear several things in a linked file, the question lists each of them.
+
+### Fixed
+
+- When Ference cannot update a linked file, it shows a warning with the reason. In 0.2.4, the file could keep an old result without a warning.
+- After you undo a request of an agent, a new row gets a new number. In 0.2.4, it could get the number of a removed row. A change that waited for your permission could then go into the wrong row.
+- When you close the guide with its Find bar open, Ference keeps running. In 0.2.4, it could crash.
+- When you hold the Delete key, it works one time. In 0.2.4, it could remove a text, and then the whole bundle.
+- After you change the region of your Mac, each card shows its dates and numbers in the new format. In 0.2.4, a card could keep the old format.
+- The end of a list no longer shows a thin line of the first rows.
+
 ## [0.2.4] - 2026-12-31
 
 Download `Ference.app.zip`, or install Ference with Homebrew. It needs a Mac with Apple silicon and macOS 27 or later. See the [installation steps](https://github.com/ference-hq/ference#install). To update from 0.2.3, choose Ference > Check for Updates, and click Update. Your workspaces, settings, and keys stay the same.
