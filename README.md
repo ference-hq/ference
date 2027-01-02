@@ -83,6 +83,6 @@ The [changelog](CHANGELOG.md) lists the changes in each version. The [releases p
 
 ## Licence
 
-You can use Ference free of charge. An organisation can also use it free of charge, for a maximum of 10 people. If more than 10 people use it, the organisation must have Ference Enterprise. See [LICENSE.md](LICENSE.md).
+You can use Ference free of charge. An organisation can also use it free of charge, for a maximum of 5 people. If more than 5 people use it, each of them needs Ference Pro, or the organisation needs Ference Enterprise. See [LICENSE.md](LICENSE.md).
 
 Ference Pro and Ference Enterprise are not available yet. See [Pricing](https://ference.dev/pricing).
